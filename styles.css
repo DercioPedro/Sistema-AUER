@@ -217,6 +217,12 @@ textarea {
     resize: vertical
 }
 
+.btn.sec[style*="color: #a12525"]:hover {
+    background: #a12525;
+    color: #fff;
+    border-color: #a12525;
+}
+
 input:focus,
 select:focus,
 textarea:focus,
