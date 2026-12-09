@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+
+<head>
+    <meta charset="utf-8">
+    <title>Sistema de Reclamações – AUER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description"
+        content="Canal oficial de reclamações dos estudantes da Universidade Rovuma, gerido pela Associação dos Estudantes (AUER).">
+    <meta name="theme-color" content="#0a2463">
+
+    <!-- Favicon usando o logotipo da AUER -->
+    <link rel="icon" type="image/png" href="logo-auer.png">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Ecrã de transição do "Cubo Mágico" -->
+    <div id="cube-transition" aria-hidden="true">
+        <div class="cube-face face-1"></div>
+        <div class="cube-face face-2"></div>
+        <div class="cube-face face-3"></div>
+        <div class="cube-face face-4"></div>
+    </div>
+
+    <header>
+        <div class="head">
+            <!-- Logotipo da Universidade à esquerda -->
+            <img src="UR.png" alt="Logotipo da Universidade Rovuma" class="logo-img">
+            <div class="t">
+                <small>Universidade Rovuma</small>
+                <strong>Associação dos Estudantes – AUER</strong>
+            </div>
+            <!-- Logotipo da AUER à direita -->
+            <img src="AUER.jpg" alt="Logotipo da AUER" class="logo-img">
+        </div>
+        <nav aria-label="Navegação principal">
+            <div id="nav">
+                <a href="#inicio" data-page="inicio" aria-current="true">Início</a>
+                <a href="#sobre" data-page="sobre">Sobre o sistema</a>
+                <a href="#faq" data-page="faq">Perguntas frequentes</a>
+                <a href="#formulario" data-page="formulario">Submeter reclamação</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Contentor para animação de conteúdo -->
+    <div id="content-wrapper">
+        <main id="app">
+            <!-- ============ INÍCIO ============ -->
+            <section class="page" id="page-inicio">
+
+                <!-- SECÇÃO HERO COM FUNDO DA ASSOCIAÇÃO -->
+                <div class="hero hero-bg-auer">
+                    <!-- Logotipo da AUER em destaque na secção -->
+                    <img src="AUER.jpg" alt="Logotipo AUER" class="hero-logo">
+
+                    <p class="eyebrow">Canal oficial da AUER</p>
+                    <h1>A tua voz conta. Reclama com segurança e sem identificação.</h1>
+                    <p>Submete a tua reclamação de forma anónima. A AUER acompanha cada caso até à resolução e mantém-te
+                        informado através de um código de protocolo.</p>
+                    <button class="btn" data-go="formulario">Submeter reclamação</button>
+                    <button class="btn ghost" data-go="sobre">Saber mais</button>
+                </div>
+
+                <h2>Porquê usar este canal?</h2>
+                <div class="feat">
+                    <div class="card rv">
+                        <h3>100% anónimo</h3>
+                        <p>Não recolhemos nome, número de estudante nem contacto. Só o conteúdo da reclamação.</p>
+                    </div>
+                    <div class="card rv">
+                        <h3>Acompanhamento real</h3>
+                        <p>Cada reclamação recebe um código de protocolo para consultares o estado a qualquer momento.
+                        </p>
+                    </div>
+                    <div class="card rv">
+                        <h3>Resposta da AUER</h3>
+                        <p>A associação analisa, classifica e dá resposta institucional a cada caso registado.</p>
+                    </div>
+                </div>
+
+                <h2>Como funciona</h2>
+                <ol class="steps">
+                    <li><b>Preenche</b><span>Escolhe a categoria e descreve a tua reclamação.</span></li>
+                    <li><b>Submete</b><span>Recebes um código de protocolo único.</span></li>
+                    <li><b>Aguarda</b><span>A AUER analisa e atualiza o estado.</span></li>
+                    <li><b>Consulta</b><span>Usa o código para ver a resposta.</span></li>
+                </ol>
+
+                <div class="cta rv">
+                    <p>Pronto para apresentar a tua reclamação?</p>
+                    <button class="btn" data-go="formulario">Começar agora</button>
+                </div>
+            </section>
+
+            <!-- ============ SOBRE ============ -->
+            <section class="page hide" id="page-sobre">
+                <h1>Sobre o sistema</h1>
+                <p class="lead">O Sistema de Reclamações da AUER é o canal institucional para os estudantes da
+                    Universidade
+                    Rovuma apresentarem queixas de forma segura e anónima.</p>
+
+                <div class="two">
+                    <div class="card">
+                        <h3>O que podes reclamar</h3>
+                        <ul class="list">
+                            <li>Qualidade do ensino e avaliação</li>
+                            <li>Infraestruturas e condições das salas</li>
+                            <li>Serviços administrativos e secretaria</li>
+                            <li>Atendimento e conduta de funcionários</li>
+                            <li>Segurança no campus</li>
+                            <li>Outras situações académicas</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>O que garantimos</h3>
+                        <ul class="list">
+                            <li>Anonimato total do autor</li>
+                            <li>Registo com código de protocolo</li>
+                            <li>Análise por parte da direção da AUER</li>
+                            <li>Classificação por estado e prioridade</li>
+                            <li>Resposta institucional registada</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="note">
+                    <strong>Nota:</strong> este é um canal gerido pela Associação dos Estudantes. Casos de natureza
+                    criminal
+                    devem ser reportados às autoridades competentes.
+                </div>
+            </section>
+
+            <!-- ============ FAQ ============ -->
+            <section class="page hide" id="page-faq">
+                <h1>Perguntas frequentes</h1>
+                <p class="lead">Respostas às dúvidas mais comuns sobre o sistema de reclamações.</p>
+
+                <details class="faq" open>
+                    <summary>A minha reclamação é mesmo anónima?</summary>
+                    <p>Sim. Não pedimos nome, número de estudante nem contacto. Só é registado o conteúdo que escreveres
+                        e a
+                        categoria escolhida.</p>
+                </details>
+                <details class="faq">
+                    <summary>Como acompanho o estado da minha reclamação?</summary>
+                    <p>No final da submissão recebes um código de protocolo (ex.: AUER-2026-0001). Guarda-o e usa-o no
+                        formulário de consulta para ver o estado e a resposta da AUER.</p>
+                </details>
+                <details class="faq">
+                    <summary>Quanto tempo demora a resposta?</summary>
+                    <p>A AUER compromete-se a analisar cada reclamação num prazo indicativo de 5 dias úteis, podendo
+                        variar
+                        conforme a complexidade do caso.</p>
+                </details>
+                <details class="faq">
+                    <summary>Posso submeter mais do que uma reclamação?</summary>
+                    <p>Sim. Cada submissão gera um código diferente e independente.</p>
+                </details>
+                <details class="faq">
+                    <summary>Quem tem acesso às reclamações?</summary>
+                    <p>Apenas a AUER.</p>
+                </details>
+            </section>
+
+            <!-- ============ FORMULÁRIO ============ -->
+            <section class="page hide" id="page-formulario">
+                <h1>Submeter reclamação</h1>
+                <p class="lead">Preenche os campos abaixo. Não é necessário identificar-te.</p>
+
+                <div class="note">Os campos marcados com <strong>*</strong> são obrigatórios.</div>
+
+                <form class="card" id="form-reclamacao" novalidate>
+                    <div class="grid">
+                        <div>
+                            <label for="categoria">Categoria <span>*</span></label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">— Escolhe uma categoria —</option>
+                                <option>Qualidade do ensino</option>
+                                <option>Infraestruturas</option>
+                                <option>Serviços administrativos</option>
+                                <option>Atendimento e conduta</option>
+                                <option>Segurança no campus</option>
+                                <option>Outra</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="local">Faculdade / Instituto <span>*</span></label>
+                            <select id="local" name="local" required>
+                                <option value="">— Escolhe a tua faculdade/instituto —</option>
+
+                                <optgroup label="Faculdades">
+                                    <option>Faculdade de Ciências</option>
+                                    <option>Faculdade de Ciências Alimentares e Agrárias</option>
+                                    <option>Faculdade de Ciências Económicas e Empresariais</option>
+                                    <option>Faculdade de Ciências Sociais e Filosofia</option>
+                                    <option>Faculdade de Educação e Psicologia</option>
+                                    <option>Faculdade de Engenharia</option>
+                                    <option>Faculdade de Direito</option>
+                                    <option>Faculdade de Letras</option>
+                                </optgroup>
+
+                                <option value="Outra">Outra / Não sei</option>
+                            </select>
+                        </div>
+
+                        <div class="full">
+                            <label for="assunto">Assunto <span>*</span></label>
+                            <input id="assunto" name="assunto" type="text" maxlength="120" required
+                                placeholder="Resumo curto da reclamação">
+                        </div>
+
+                        <div class="full">
+                            <label for="descricao">Descrição <span>*</span> <em class="count" id="contador">0 /
+                                    2000</em></label>
+                            <textarea id="descricao" name="descricao" maxlength="2000" required
+                                placeholder="Descreve a situação com o máximo de detalhe possível..."></textarea>
+                        </div>
+                    </div>
+
+                    <p class="err" id="erro-form" role="alert"></p>
+
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+                        <button type="submit" class="btn">Submeter reclamação</button>
+                        <button type="reset" class="btn sec">Limpar</button>
+                    </div>
+                </form>
+
+                <!-- Resultado da submissão -->
+                <div class="card done hide" id="resultado">
+                    <h2>Reclamação registada com sucesso</h2>
+                    <p>Guarda o teu código de protocolo. Vais precisar dele para consultar o estado.</p>
+                    <div class="code" id="codigo-gerado">AUER-0000-0000</div>
+                    <p style="color:var(--muted);font-size:14px">Anota ou tira uma captura de ecrã.</p>
+                    <button class="btn" id="btn-nova">Submeter outra reclamação</button>
+                </div>
+
+                <!-- Consulta por código -->
+                <div class="card" style="margin-top:18px">
+                    <h3 style="margin-top:0">Consultar estado por código</h3>
+                    <div class="bar">
+                        <input id="consulta-codigo" type="text" placeholder="Ex.: AUER-2026-0001">
+                        <button class="btn" id="btn-consultar">Consultar</button>
+                    </div>
+                    <div id="consulta-resultado"></div>
+                </div>
+            </section>
+
+            <!-- ============ ADMIN ============ -->
+            <section class="page hide" id="page-admin">
+                <h1>Painel de administração</h1>
+                <p class="lead">Área reservada à direção da AUER para consulta e acompanhamento das reclamações.</p>
+
+                <!-- Login simples -->
+                <div class="card" id="admin-login">
+                    <h3 style="margin-top:0">Iniciar sessão</h3>
+                    <div class="bar">
+                        <input id="admin-pass" type="password" placeholder="Palavra-passe de administrador">
+                        <button class="btn" id="btn-login">Entrar</button>
+                    </div>
+                    <p class="err" id="erro-login"></p>
+                    <p style="color:var(--muted);font-size:13px;margin:10px 0 0">
+                        Demonstração: a palavra-passe predefinida é <code>auer2026</code>.
+                    </p>
+                </div>
+
+                <!-- Painel -->
+                <div id="admin-painel" class="hide">
+
+                    <div class="stats" id="stats">
+                        <div class="stat"><b id="st-total">0</b><span>Total</span></div>
+                        <div class="stat"><b id="st-nova">0</b><span>Novas</span></div>
+                        <div class="stat"><b id="st-analise">0</b><span>Em análise</span></div>
+                        <div class="stat"><b id="st-resolvida">0</b><span>Resolvidas</span></div>
+                    </div>
+
+                    <div class="bar">
+                        <input id="filtro-texto" type="search"
+                            placeholder="Pesquisar por assunto, descrição ou código...">
+                        <select id="filtro-estado">
+                            <option value="">Todos os estados</option>
+                            <option>Nova</option>
+                            <option>Em análise</option>
+                            <option>Resolvida</option>
+                            <option>Arquivada</option>
+                        </select>
+                        <select id="filtro-categoria">
+                            <option value="">Todas as categorias</option>
+                            <option>Qualidade do ensino</option>
+                            <option>Infraestruturas</option>
+                            <option>Serviços administrativos</option>
+                            <option>Atendimento e conduta</option>
+                            <option>Segurança no campus</option>
+                            <option>Outra</option>
+                        </select>
+                        <button class="btn sec" id="btn-exportar">Exportar CSV</button>
+                        <button class="btn sec" id="btn-sair">Sair</button>
+                    </div>
+
+                    <div id="lista-reclamacoes"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="logos-rodape">
+                <img src="UR.png" alt="Universidade Rovuma">
+                <img src="AUER.jpg" alt="AUER">
+            </div>
+            <p>© <span id="ano"></span> AUER – Associação dos Estudantes da Universidade Rovuma. Todos os direitos
+                reservados.</p>
+            <p>Sistema de reclamações anónimas · Canal oficial</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
