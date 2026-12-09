@@ -352,7 +352,9 @@ async function renderAdmin() {
               <label>Resposta</label>
               <textarea class="txt-resposta" data-id="${r.id}">${esc(r.resposta)}</textarea>
             </div>
+            <button class="btn sec btn-apagar" data-id="${r.id}" style="color: #a12525; border-color: #a12525;">Apagar</button>
             <button class="btn sec btn-guardar" data-id="${r.id}">Guardar</button>
+            
           </div>
         </div>
       </details>
