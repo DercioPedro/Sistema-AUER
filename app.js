@@ -2,7 +2,7 @@
    Sistema de Reclamações – AUER (Integração com Backend)
    ========================================================= */
 
-const API_URL = 'http://localhost:3000/api';
+const API_URL = 'https://sistema-auer-backend.onrender.com/api';
 
 /* ---------- Utilidades ---------- */
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
