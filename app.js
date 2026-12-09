@@ -287,7 +287,6 @@ $('#btn-sair')?.addEventListener('click', sairAdmin);
     $(sel)?.addEventListener('change', renderAdmin);
 });
 
-/* Render do painel (fetch) */
 async function renderAdmin() {
     if (!sessaoAtiva()) return;
 
@@ -303,7 +302,6 @@ async function renderAdmin() {
         const estado = $('#filtro-estado')?.value || '';
         const categoria = $('#filtro-categoria')?.value || '';
 
-        // Estatísticas
         $('#st-total').textContent = lista.length;
         $('#st-nova').textContent = lista.filter(r => r.estado === 'Nova').length;
         $('#st-analise').textContent = lista.filter(r => r.estado === 'Em análise').length;
@@ -352,15 +350,22 @@ async function renderAdmin() {
               <label>Resposta</label>
               <textarea class="txt-resposta" data-id="${r.id}">${esc(r.resposta)}</textarea>
             </div>
-            <button class="btn sec btn-apagar" data-id="${r.id}" style="color: #a12525; border-color: #a12525;">Apagar</button>
-            <button class="btn sec btn-guardar" data-id="${r.id}">Guardar</button>
             
+            <!-- BOTOES -->
+            <div style="display: flex; gap: 8px;">
+                <button class="btn sec btn-guardar" data-id="${r.id}">Guardar</button>
+                
+                <!-- NOVO: Botão de apagar com estilo vermelho -->
+                <button class="btn sec btn-apagar" data-id="${r.id}" style="color: #a12525; border-color: #a12525;">
+                    Apagar
+                </button>
+            </div>
           </div>
         </div>
       </details>
     `).join('');
 
-        // Handlers "Guardar"
+        // Handler Guardar
         $$('.btn-guardar').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const id = btn.dataset.id;
@@ -387,20 +392,13 @@ async function renderAdmin() {
             });
         });
 
-    } catch {
-        alvo.innerHTML = '<p class="err">Erro ao carregar as reclamações do servidor.</p>';
-    }
-}
-
-        // Handlers "Apagar"
+        // NOVO: Handler Apagar
         $$('.btn-apagar').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const id = btn.dataset.id;
                 
-                // Confirmação para evitar apagar sem querer
-                if (!confirm('Tens a certeza que queres apagar esta reclamação permanentemente?')) {
-                    return;
-                }
+                const confirmar = confirm("Tens a certeza que queres apagar esta reclamação permanentemente?");
+                if (!confirmar) return;
 
                 btn.disabled = true;
                 btn.textContent = 'A apagar...';
@@ -409,17 +407,23 @@ async function renderAdmin() {
                     const req = await fetch(`${API_URL}/admin/reclamacoes/${id}`, {
                         method: 'DELETE'
                     });
-                    if (!req.ok) throw new Error();
                     
-                    // Se apagou com sucesso, recarrega a lista
-                    renderAdmin();
-                } catch {
-                    alert('Erro ao apagar a reclamação. Tenta novamente.');
+                    if (!req.ok) throw new Error('Falha ao apagar');
+                    
+                    // Remove o item do ecrã suavemente (ou recarrega)
+                    renderAdmin(); 
+                } catch (err) {
+                    alert('Erro ao apagar a reclamação no servidor.');
                     btn.disabled = false;
                     btn.textContent = 'Apagar';
                 }
             });
         });
+
+    } catch {
+        alvo.innerHTML = '<p class="err">Erro ao carregar as reclamações do servidor.</p>';
+    }
+}
 
 /* Exportar CSV */
 $('#btn-exportar')?.addEventListener('click', async () => {
