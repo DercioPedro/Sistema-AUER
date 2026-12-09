@@ -392,6 +392,35 @@ async function renderAdmin() {
     }
 }
 
+        // Handlers "Apagar"
+        $$('.btn-apagar').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const id = btn.dataset.id;
+                
+                // Confirmação para evitar apagar sem querer
+                if (!confirm('Tens a certeza que queres apagar esta reclamação permanentemente?')) {
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'A apagar...';
+
+                try {
+                    const req = await fetch(`${API_URL}/admin/reclamacoes/${id}`, {
+                        method: 'DELETE'
+                    });
+                    if (!req.ok) throw new Error();
+                    
+                    // Se apagou com sucesso, recarrega a lista
+                    renderAdmin();
+                } catch {
+                    alert('Erro ao apagar a reclamação. Tenta novamente.');
+                    btn.disabled = false;
+                    btn.textContent = 'Apagar';
+                }
+            });
+        });
+
 /* Exportar CSV */
 $('#btn-exportar')?.addEventListener('click', async () => {
     try {
