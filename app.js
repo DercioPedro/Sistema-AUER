@@ -99,7 +99,7 @@ document.addEventListener('click', e => {
 
 function paginaInicial() {
     const h = (location.hash || '').replace('#', '');
-    const validas = ['inicio', 'sobre', 'faq', 'formulario', 'admin'];
+    const validas = ['inicio', 'sobre', 'faq', 'formulario', 'painel-restrito-auer']; 
     return validas.includes(h) ? h : 'inicio';
 }
 
